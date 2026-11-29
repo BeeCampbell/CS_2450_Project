@@ -1,0 +1,44 @@
+<!doctype html>
+<html>
+<head>
+    <title>Dorm Laundry Scheduler</title>
+</head>
+<body>
+    <h1>Dorm Laundry Scheduler</h1>
+    <p>Choose a washer time to book.</p>
+
+    <p>{{ message }}</p>
+
+    <form action="/book" method="post">
+        <label>Your name:</label>
+        <input type="text" name="student_name" required>
+
+        <label>Available time:</label>
+        <select name="slot_number">
+            {% for slot in slots %}
+                {% if not slot.booked %}
+                    <option value="{{ loop.index0 }}">
+                        {{ slot.machine }} — {{ slot.time }}
+                    </option>
+                {% endif %}
+            {% endfor %}
+        </select>
+
+        <button type="submit">Book time</button>
+    </form>
+
+    <h2>Schedule</h2>
+    <ul>
+        {% for slot in slots %}
+            <li>
+                {{ slot.machine }} — {{ slot.time }}
+                {% if slot.booked %}
+                    (Booked)
+                {% else %}
+                    (Available)
+                {% endif %}
+            </li>
+        {% endfor %}
+    </ul>
+</body>
+</html>
